@@ -6,25 +6,39 @@ import okhttp3.Response;
 
 import java.io.IOException;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
 
-        System.out.println("Hello");
+        System.out.println("Calling JSON API...");
+
         OkHttpClient client = new OkHttpClient();
-        String url = "https://example.com/";
+        String url = "https://jsonplaceholder.typicode.com/todos/1";
 
         Request request = new Request.Builder()
                 .url(url)
+                .addHeader("Accept", "application/json")
                 .build();
 
         try (Response response = client.newCall(request).execute()) {
-            if(!response.isSuccessful()){
-                System.out.println("Something went wrong");
+
+            if (!response.isSuccessful()) {
+                System.out.println("Request failed with code: " + response.code());
+                return;
             }
-            System.out.println(response.body().string());
-        }catch(IOException ex){
+
+            String responseBody = response.body().string();
+
+            // Check if response looks like JSON
+            if (responseBody.startsWith("{") || responseBody.startsWith("[")) {
+                System.out.println("✅ Response is JSON");
+            } else {
+                System.out.println("❌ Response is NOT JSON");
+            }
+
+            System.out.println("JSON Response:");
+            System.out.println(responseBody);
+
+        } catch (IOException ex) {
             ex.printStackTrace();
         }
     }
