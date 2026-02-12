@@ -51,9 +51,9 @@ public class Main {
 
         TodoService todoService = retrofit.create(TodoService.class);
 
-        Todo t = todoService.getTodoById("1").execute().body();
+        Todo t = todoService.getTodoById("5").execute().body();
 
-        System.out.println();
+        System.out.println("Todo object download is" + t.toString());
 
     }
 }
